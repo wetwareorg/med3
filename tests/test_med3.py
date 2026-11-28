@@ -71,7 +71,7 @@ class TestLoop(Base):
         self.assertRegex(receipt, med3.BYTES32)
         self.assertEqual(verdict, "supports")
 
-    @unittest.skipUnless((ROOT.parent / "web" / "samples" / "astronaut-64.loop.txt").exists(), "needs wetware-hq/web beside med3")
+    @unittest.skipUnless((ROOT.parent / "web" / "samples" / "astronaut-64.loop.txt").exists(), "needs wetwareorg/web beside med3")
     def test_head_matches_web(self):
         blocks, head = med3.loop_blocks((ROOT.parent / "web" / "samples" / "astronaut-64.loop.txt").read_text())
         self.assertEqual(med3.loop_head(blocks), head)

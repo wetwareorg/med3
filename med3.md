@@ -1,6 +1,6 @@
 # `med3`
 
-med3 is the commerce layer between [`bases`](https://github.com/wetware-hq/bases), where a chromosome is an ERC-721 token whose prints are recorded on chain, and [`helix`](https://github.com/wetware-hq/helix), where that chromosome is the page `dna:<token id>`. An agent buys a print of a chromosome over plain HTTP. It pays with x402 `auth-capture`, which holds the money in escrow. The money goes to the seller only when Bases records a print whose receipt is the head of a read-back loop that reproduces the sequence. This page is the contract; `ref/med3.py` is the reference and its tests are the predicates.
+med3 is the commerce layer between [`bases`](https://github.com/wetwareorg/bases), where a chromosome is an ERC-721 token whose prints are recorded on chain, and [`helix`](https://github.com/wetwareorg/helix), where that chromosome is the page `dna:<token id>`. An agent buys a print of a chromosome over plain HTTP. It pays with x402 `auth-capture`, which holds the money in escrow. The money goes to the seller only when Bases records a print whose receipt is the head of a read-back loop that reproduces the sequence. This page is the contract; `ref/med3.py` is the reference and its tests are the predicates.
 
 ```toml
 [med3]
@@ -49,7 +49,7 @@ A print item sells one new print of one chromosome by its holder, with the read-
 
 1. **Offer.** `POST /checkout/print:<locus>` without `PAYMENT-SIGNATURE` returns `402` and a `PaymentRequired` body, also base64 in `PAYMENT-REQUIRED`. It has one `accepts` entry: `scheme: "auth-capture"`, `payTo` the seller, and `extra` per the x402 EVM binding (`authCaptureEscrow`, `captureAuthorizer`, `operatorType: "custom"`, `captureMode: "deferred"`, `paymentFlow: "escrow"`, `captureDeadline`, `refundDeadline`, fees). `extensions.med3` binds the terms `{item, token, prints, issued, sig}`, where `prints` is the token's print count at the offer and `sig` is the server's signature over `accepted` and the terms. `extensions["payment-identifier"]` is required.
 2. **Hold.** The buyer signs the authorization and retries with `PAYMENT-SIGNATURE`: a `PaymentPayload` that echoes `accepted` and `extensions.med3` unchanged and sets `extensions["payment-identifier"].info.id`. The server checks the signature on the terms, the offer's `maxTimeoutSeconds`, the payer and the holder, relays the authorization to its facilitator (`settle` = authorize), and answers `201` with the order, `Location: /orders/<id>` and `PAYMENT-RESPONSE`. The order is `authorized`: funds are held, not paid.
-3. **Print.** The seller prints the sequence, sequences the print and writes a `loop1` read-back ([`web` §12](https://github.com/wetware-hq/web/blob/main/docs/follow-agent-contract.md)) whose last experiment is `hypothesis expect=intact`, `act op=reads`, `observe`. The seller calls Bases `polymerize(id, receipt)` with the loop's head as `receipt`.
+3. **Print.** The seller prints the sequence, sequences the print and writes a `loop1` read-back ([`web` §12](https://github.com/wetwareorg/web/blob/main/docs/follow-agent-contract.md)) whose last experiment is `hypothesis expect=intact`, `act op=reads`, `observe`. The seller calls Bases `polymerize(id, receipt)` with the loop's head as `receipt`.
 4. **Close.** `POST /orders/<id>/close` with the loop text as the body. The operator decides by §4 and calls the escrow's `capture` or `void`.
 
 The order is the canonical JSON (sorted keys, no whitespace, UTF-8) of `{med3, item, dna, token, buyer, seller, amount, asset, network, prints, block, captureDeadline, refundDeadline, payment, offer}`. `prints` is the offer's count and `block` is the chain head at checkout; only a print in a later block can close the order, so a print made before checkout cannot, even one a reorg brings back. Its root is `sha256` of those bytes and its id is the first 32 hex of the root, the same shape as a Bases token id. `GET /orders/<id>` returns `{id, root, order, status, log, head, receipt, reason}`.
@@ -124,7 +124,7 @@ med3 writes nothing to helix or Bases. Helix pins a print through the chain row 
 
 ## §9 Tensor map
 
-An order has exactly one tensor map, the stack's universal form ([wetware-hq/web](https://github.com/wetware-hq/web) contract §14): a `tmap1` map of kind `order`, named tensors with TensorFlow `DataType` codes, little-endian, names ascending. `GET /orders/<id>.tmap` returns it as `application/vnd.tmap`; `sha256` of the bytes is the order's tensor root, which is not its order root.
+An order has exactly one tensor map, the stack's universal form ([wetwareorg/web](https://github.com/wetwareorg/web) contract §14): a `tmap1` map of kind `order`, named tensors with TensorFlow `DataType` codes, little-endian, names ascending. `GET /orders/<id>.tmap` returns it as `application/vnd.tmap`; `sha256` of the bytes is the order's tensor root, which is not its order root.
 
 | Tensor | dtype | Shape | Value |
 |---|---|---|---|
@@ -166,7 +166,7 @@ The map is a **view**: it holds roots, keys and amounts, never a base (§1.1), a
 
 ## §10 K-line
 
-A K-line is a composition function over shallow webs ([`web` §17](https://github.com/wetware-hq/web/blob/main/docs/follow-agent-contract.md)): an ordered list of stage webs, named by its `kline1` head. Each stage is a web, so it has a `dna1` sequence and can be a Bases chromosome. Its representation on chain is therefore the ordered list of its stage token ids, and its artefact is one print of each stage. med3 sells that artefact as one item.
+A K-line is a composition function over shallow webs ([`web` §17](https://github.com/wetwareorg/web/blob/main/docs/follow-agent-contract.md)): an ordered list of stage webs, named by its `kline1` head. Each stage is a web, so it has a `dna1` sequence and can be a Bases chromosome. Its representation on chain is therefore the ordered list of its stage token ids, and its artefact is one print of each stage. med3 sells that artefact as one item.
 
 ```json
 {"kind": "kline", "kline": "<64-hex kline1 head>", "stages": ["<locus>", "..."], "price": "3000000", "seller": "0x...", "title": "..."}
