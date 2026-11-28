@@ -213,10 +213,10 @@ class Med3:
         return {
             "ucp": {
                 "version": "draft",
-                "services": {"xyz.getwetware.med3": [{"version": v, "spec": "https://github.com/wetware-hq/med3/blob/main/med3.md",
+                "services": {"xyz.getwetware.med3": [{"version": v, "spec": "https://github.com/wetwareorg/med3/blob/main/med3.md",
                                                        "transport": "rest", "endpoint": self.base}]},
-                "capabilities": {"xyz.getwetware.med3.print": [{"version": v, "spec": "https://github.com/wetware-hq/med3/blob/main/med3.md#3-print"}],
-                                 "xyz.getwetware.med3.kline": [{"version": v, "spec": "https://github.com/wetware-hq/med3/blob/main/med3.md#10-k-line"}]},
+                "capabilities": {"xyz.getwetware.med3.print": [{"version": v, "spec": "https://github.com/wetwareorg/med3/blob/main/med3.md#3-print"}],
+                                 "xyz.getwetware.med3.kline": [{"version": v, "spec": "https://github.com/wetwareorg/med3/blob/main/med3.md#10-k-line"}]},
                 "payment_handlers": {"org.x402.auth-capture": [{"version": "2", "network": self.c["network"],
                                                                 "asset": self.c["asset"]["address"], "paymentFlow": "escrow"}]},
             }

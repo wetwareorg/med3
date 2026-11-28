@@ -1,6 +1,6 @@
 # med3
 
-A cybernetic commerce engine for wetware. med3 sells prints of [Bases](https://github.com/wetware-hq/bases) chromosomes to agents over HTTP 402. Payment is an x402 `auth-capture` escrow hold that is captured only when Bases records a print whose receipt is the head of a read-back loop that reproduces the sequence, and voided when the read-back refutes it or the deadline passes.
+A cybernetic commerce engine for wetware. med3 sells prints of [Bases](https://github.com/wetwareorg/bases) chromosomes to agents over HTTP 402. Payment is an x402 `auth-capture` escrow hold that is captured only when Bases records a print whose receipt is the head of a read-back loop that reproduces the sequence, and voided when the read-back refutes it or the deadline passes.
 
 - [`med3.md`](med3.md) is the contract.
 - [`ref/med3.py`](ref/med3.py) is the reference server and checker, Python standard library only.

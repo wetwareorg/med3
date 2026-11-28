@@ -11,9 +11,9 @@ Every med3 rule traces to a source. Open papers are in the R2 bucket `literature
 | Wan et al., *Web 3.0: The Future of Internet* (arXiv:2304.06032) | `literature/web3-2304.06032.pdf` | user-held keys as identity; verifiable, permissionless state | §1.2 |
 | Hood et al., *Systems Biology and New Technologies Enable Predictive and Preventative Medicine*, Science 306:640 (2004), [10.1126/science.1104635](https://doi.org/10.1126/science.1104635) | `literature/hood2004.json` | predictive, preventive, personalised, participatory | §7 |
 | [BIO](https://docs.bio.xyz/bio) | docs | Biofy (commerce for science) and BioAgents (agents as buyers) | §3 |
-| `wetware-hq/bases` | repo | token id, `polymerize(id, receipt)`, `Polymerized` event, keccak print head | §3, §4 |
-| `wetware-hq/web` | repo | loop1 head chain and read-back shape (§12) | §3, §4 |
-| `wetware-hq/helix` | repo | `dna:<token id>`, stable refusal codes, checksummed `.og` index | §2, §6 |
+| `wetwareorg/bases` | repo | token id, `polymerize(id, receipt)`, `Polymerized` event, keccak print head | §3, §4 |
+| `wetwareorg/web` | repo | loop1 head chain and read-back shape (§12) | §3, §4 |
+| `wetwareorg/helix` | repo | `dna:<token id>`, stable refusal codes, checksummed `.og` index | §2, §6 |
 
 ## Gaps against BIO
 
