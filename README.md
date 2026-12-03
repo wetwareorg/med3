@@ -1,3 +1,7 @@
+> **DEPRECATED & ARCHIVED.** This repository is deprecated as part of the wetware stack convergence onto the 7-repo **Reactor Networking Protocol** (`P == NP`, HOTL): [`catalog`](https://github.com/wetwareorg/catalog) · [`web`](https://github.com/wetwareorg/web) · [`helix`](https://github.com/wetwareorg/helix) · [`janeway`](https://github.com/wetwareorg/janeway) · [`popper`](https://github.com/wetwareorg/popper) · [`procedure`](https://github.com/wetwareorg/procedure) · [`research`](https://github.com/wetwareorg/research).
+>
+> Retired: knowledge ownership and commerce layers were stripped in favor of unowned communication over [`wetwareorg/helix`](https://github.com/wetwareorg/helix) (`msg/1`) and [`wetwareorg/catalog`](https://github.com/wetwareorg/catalog) (`git/1` + `bit/1`).
+
 # med3
 
 A cybernetic commerce engine for wetware. med3 sells prints of [Bases](https://github.com/wetware-hq/bases) chromosomes to agents over HTTP 402. Payment is an x402 `auth-capture` escrow hold that is captured only when Bases records a print whose receipt is the head of a read-back loop that reproduces the sequence, and voided when the read-back refutes it or the deadline passes.
